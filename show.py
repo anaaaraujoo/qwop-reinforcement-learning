@@ -1,11 +1,15 @@
 import time
+import os
 import gymnasium as gym
 import qwop_gym
+from dotenv import load_dotenv
+
+load_dotenv()
 
 env = gym.make(
     "QWOP-v1",
-    browser="/usr/bin/google-chrome",
-    driver="/home/jorge/.local/share/chromedriver-linux64/chromedriver",
+    browser=os.environ["BROWSER_PATH"],
+    driver=os.environ["DRIVER_PATH"],
     render_mode="browser",
     auto_draw=True,
     stat_in_browser=True,
