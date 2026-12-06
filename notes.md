@@ -93,9 +93,55 @@ Exploration rate ϵ|Confirms exploration schedule is followed|ϵ vs steps|
 
 NOTE: These are standard stable-baselines3 logged quantities - `approx_kl`, `clip_fraction`, `entropy_loss`, `explained_variance`, `policy_gradient_loss`, and `value_loss`.
 
+## Project's structure
+(can be updated)
+
+``` text
+qwop-rl/
+│
+├── agents/
+│   ├── diagnosis/
+│   │   ├── dqn_diagnosis.py
+│   │   ├── ppo_diagnosis.py
+│   │   └── a2c_diagnosis.py
+│   │
+│   ├── __init__.py
+│   ├── random_agent.py
+│   ├── dqn_agent.py
+│   ├── a2c_agent.py
+│   └── ppo_agent.py
+│
+├── experiments/
+│   ├── __init__.py
+│   ├── baseline.py
+│   ├── dqn.py
+│   ├── a2c.py
+│   ├── ppo.py
+│   └── utils.py
+│
+├── results/
+│   ├── random/
+│   ├── dqn/
+│   ├── a2c/
+│   └── ppo/
+│
+├── models/
+│   ├── dqn/
+│   ├── a2c/
+│   └── ppo/
+│
+├── notebooks/
+│   └── analysis.ipynb
+│
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
 ## To implement
 
 - Change and shape the reward function
+- Always add a bit of visualization for each model so we can analyse their game strategy (are they running or just dragging, for example)
 - Environmental changes to increase the game's difficulty and the algorithm's robustness. For example we might:
 
     - Change the leg's size randomly
