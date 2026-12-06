@@ -1,0 +1,13 @@
+{
+    "agent": "PPO",
+    "number_of_independent_runs": 3,
+    "episodes_per_run": 10,
+    "total_number_of_episodes": 30,
+    "base_seed": 10,
+    "mean_reward": 7.764904047864413,
+    "std_reward": 17.870890697539306,
+    "mean_max_distance_proxy_m": 37.23795062303543,
+    "std_max_distance_proxy_m": 36.85151161169105,
+    "mean_episode_length": 406.3333333333333,
+    "std_episode_length": 432.9627947170465
+}

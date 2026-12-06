@@ -1,11 +1,3 @@
-run,run_seed,episode,episode_seed,total_reward,max_distance_proxy_m,episode_length,terminated,truncated,ending
-2,1010,1,1010,34.73733899433865,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,2,1011,34.75974436197595,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,3,1012,34.76995838417905,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,4,1013,34.7705644004705,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,5,1014,34.770866898053384,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,6,1015,34.76658889407812,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,7,1016,34.767864454971004,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,8,1017,34.77342527172997,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,9,1018,34.77311235802523,83.99138641357422,548,True,False,terminated_fall_or_failure
-2,1010,10,1019,34.76011492125699,83.99138641357422,548,True,False,terminated_fall_or_failure
+version https://git-lfs.github.com/spec/v1
+oid sha256:eb466936d85f0c92427fecd6c8238cee5f47262d8e97ad1cf33b3d52aec87249
+size 1033
