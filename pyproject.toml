@@ -13,3 +13,7 @@ dependencies = [
     "qwop-gym>=1.0.1",
     "stable-baselines3>=2.9.2",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
