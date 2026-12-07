@@ -1,6 +1,0 @@
-gymnasium
-qwop-gym
-stable-baselines3
-numpy
-matplotlib
-pandas
