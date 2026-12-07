@@ -8,7 +8,7 @@ import qwop_gym  # registers QWOP-v1
 from dotenv import load_dotenv
 from stable_baselines3 import PPO
 
-from qwop_wrapper import QWOPCustomWrapper
+from qwop_custom import QWOPCustomWrapper
 
 load_dotenv()
 

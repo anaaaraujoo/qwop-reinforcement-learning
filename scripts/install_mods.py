@@ -5,7 +5,7 @@ from pathlib import Path
 import qwop_gym
 
 game = Path(qwop_gym.__file__).parent / "envs" / "v1" / "game"
-shutil.copy(Path(__file__).parent / "qwop_mods.js", game / "qwop_mods.js")
+shutil.copy(Path(__file__).resolve().parents[1] / "qwop_custom" / "qwop_mods.js", game / "qwop_mods.js")
 
 html = game / "QWOP.html"
 text = html.read_text()

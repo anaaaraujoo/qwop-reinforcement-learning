@@ -6,7 +6,7 @@ import numpy as np
 import qwop_gym  # registers QWOP-v1
 from dotenv import load_dotenv
 
-from qwop_wrapper import QWOPCustomWrapper
+from qwop_custom import QWOPCustomWrapper
 
 load_dotenv()
 
