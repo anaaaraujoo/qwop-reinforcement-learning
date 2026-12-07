@@ -1,0 +1,13 @@
+{
+    "agent": "DQN",
+    "number_of_independent_runs": 3,
+    "episodes_per_run": 10,
+    "total_number_of_episodes": 30,
+    "base_seed": 10,
+    "mean_reward": 81.54830381061831,
+    "std_reward": 33.65187456732708,
+    "mean_max_distance_proxy_m": 94.95671844482422,
+    "std_max_distance_proxy_m": 7.8864924186498815,
+    "mean_episode_length": 590.3333333333334,
+    "std_episode_length": 36.16374001612697
+}
