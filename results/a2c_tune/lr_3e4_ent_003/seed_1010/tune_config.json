@@ -1,0 +1,12 @@
+{
+  "exp_name": "lr_3e4_ent_003",
+  "seed": 1010,
+  "total_timesteps": 200000,
+  "max_steps": 1000,
+  "learning_rate": 0.0003,
+  "ent_coef": 0.03,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "results_root": "results/a2c_tune",
+  "models_root": "models/a2c_tune"
+}
