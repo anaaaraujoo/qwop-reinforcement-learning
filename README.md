@@ -1,185 +1,119 @@
-# QWOP reinforcement learning
+# QWOP Reinforcement Learning
 
-Group project for the reinforcement-learning course: train agents to run in
-[QWOP](https://www.foddy.net/Athletics.html) with Stable-Baselines3, on
-[qwop-gym](https://github.com/smanolloff/qwop-gym) (a Gymnasium environment that drives the real
-browser game), and compare **our customised environment** against the **original, unmodified one**.
+A Reinforcement Learning project exploring how different algorithms learn to play **QWOP**, the physics-based running game developed by Bennett Foddy.
 
-The project has two parts that share one repository:
+The project investigates the performance of different Deep Reinforcement Learning algorithms, the impact of environment customisation, and the effects of hyperparameter tuning and reward shaping on learning performance.
 
-| Part | What it is | Where |
-|---|---|---|
-| **Original environment** | DQN and PPO agents on plain qwop-gym, with their hyperparameter tuning | `agents/`, `experiments/` (`dqn.py`, `ppo.py`, `baseline.py`, `utils.py`, `watch.py`), `models/dqn`, `models/ppo`, `results/dqn`, `results/ppo` |
-| **Custom environment** | A wrapper that randomises the body and adds a hidden mid-episode knee cramp; PPO, PPO variants and QR-DQN trained and evaluated on it, with tuning | `qwop_custom/`, `experiments/` (`*_custom.py`), `models/custom*`, `results/custom*` |
+## Project Overview
 
-**All results, figures and the discussion are in [`notebooks/results.ipynb`](notebooks/results.ipynb).**
-Start there. It only reads saved results, so it runs in seconds and needs neither the game nor a browser.
+The objective is to train an agent capable of controlling a runner and completing the 100-metre race using only the four available controls: **Q, W, O and P**.
 
-## The custom environment in one paragraph
+Using [Gymnasium](https://gymnasium.farama.org/) and [Stable-Baselines3](https://stable-baselines3.readthedocs.io/), we implement and evaluate several reinforcement learning approaches.
 
-Every episode draws a slightly different runner: torque 0.8 to 1.2, torso mass 0.9 to 1.1 and gravity
-0.7 to 1.3 times the defaults. In 30% of the episodes a **cramp** happens: at a step drawn uniformly
-from 50 to 300, the knee torque limit of the left, the right or both knees drops to 50% and stays
-there. In the main setting the agent sees the body parameters but **not** whether a cramp is on, so
-it must cope with it without being told. Evaluation uses nine fixed scenarios (nominal, randomised,
-`hard_corner`, `cramp_left`, `cramp_right`, `cramp_both`, `cramp_severe`, `gravity_shift`,
-`train_distribution`). Details: `experiments/README.md` and sections 2 and 7 of the notebook.
+### Algorithms
 
-## Setup
+The following algorithms were investigated:
 
-You need [uv](https://docs.astral.sh/uv/), Chrome or Chromium, and a
-[chromedriver](https://googlechromelabs.github.io/chrome-for-testing/) whose major version matches the browser.
+- **Random Agent:** Baseline providing a reference for non-learning behaviour.
+- **DQN (Deep Q-Network):** Value-based reinforcement learning.
+- **QR-DQN (Quantile Regression DQN):** Distributional reinforcement learning.
+- **PPO (Proximal Policy Optimization):** Policy-gradient method using a clipped objective.
+- **A2C (Advantage Actor-Critic):** Synchronous actor-critic method.
+
+## Environment
+
+The project uses [`qwop-gym`](https://github.com/smanolloff/qwop-gym), a Gymnasium-compatible implementation of QWOP.
+
+Two main environment configurations were considered:
+
+- **Original environment:** The standard QWOP dynamics.
+- **Custom environment:** Introduces body randomisation and muscle cramps to investigate robustness and generalisation.
+
+The custom environment includes different cramp configurations, allowing agents to be evaluated under increasingly challenging conditions.
+
+## Experiments
+
+The experiments are organised into four main areas:
+
+### 1. Baseline and Algorithm Comparison
+
+Initial experiments establish a random baseline and compare DQN, PPO and A2C on the original environment.
+
+### 2. Environment Customisation
+
+Investigates whether training with randomised body parameters and muscle cramps improves robustness, particularly when evaluated under modified dynamics.
+
+### 3. Hyperparameter Tuning
+
+Explores the impact of selected hyperparameters, including:
+
+- Learning rate and learning-rate schedules.
+- Discount factor.
+- Entropy coefficient.
+- Target network update frequency.
+- Number of quantiles in QR-DQN.
+- Training duration.
+
+### 4. Reward Shaping
+
+Implements potential-based reward shaping to encourage an upright torso posture while preserving the optimal policy.
+
+## Experimental Methodology
+
+To account for randomness in training, each configuration is evaluated across multiple independent seeds.
+
+Experiments use training budgets ranging from 200,000 to 1,000,000 timesteps, with three independent runs per configuration.
+
+Performance is assessed using:
+
+- **Maximum distance:** Furthest distance reached by the agent.
+- **Average distance:** Mean distance achieved across evaluation episodes.
+- **Finish rate:** Proportion of runs that successfully complete the 100-metre race.
+- **Reward:** Cumulative reward obtained during training and evaluation.
+- **Episode length:** Number of steps before termination.
+
+Results are analysed using learning curves and comparisons across seeds and configurations.
+
+## Installation
+
+Clone the repository:
 
 ```bash
-uv sync                                   # create the environment from uv.lock
-cp .env.example .env                      # then edit .env (see below)
-curl -sL https://www.foddy.net/QWOP.min.js | uv run qwop-gym patch    # once: fetch and patch the game
-uv run python scripts/install_mods.py     # once: add our JavaScript changes to the game
-uv run python scripts/check_mods.py       # optional: shows that the changes work (opens the game)
-uv run pytest                             # optional: tests, run without a browser
+git clone https://github.com/anaaaraujoo/qwop-reinforcement-learning.git
+cd qwop-reinforcement-learning
 ```
 
-`.env` holds **your own** paths and is never committed:
-
-```
-BROWSER_PATH=/usr/bin/google-chrome
-DRIVER_PATH=/home/<you>/.local/share/chromedriver-linux64/chromedriver
-```
-
-> **Heads-up for the original-environment scripts.** `experiments/dqn.py`, `experiments/baseline.py`
-> and `experiments/watch.py` still have the paths of one machine hard-coded at the top
-> (`BROWSER_PATH`, `DRIVER_PATH`). Change them to your own paths, or read them from `.env` as the
-> scripts in `scripts/` and `experiments/*_custom.py` do.
-
-While a training run is **starting**, keep the screen unlocked (a locked screen can make the browser
-handshake fail and the run stops with 0 steps). One training process per CPU core works well.
-
-## Common tasks
-
-Everything runs from the repository root. The full option list is in `experiments/README.md`.
+Create and activate a virtual environment:
 
 ```bash
-# watch a trained model play (a browser window opens)
-uv run python -m experiments.watch_custom models/custom/randomised-hidden_cramp/qrdqn_seed_10.zip --scenario cramp_left
-
-# train: four algorithms, one seed (run one process per seed)
-export OMP_NUM_THREADS=1
-uv run python -m experiments.train_custom --algo ppo ppo_stack recurrent_ppo qrdqn --seeds 10 --timesteps 500000
-
-# train a tuned variant (the tag names the run folder; --set needs --tag)
-uv run python -m experiments.train_custom --algo ppo --seeds 10 --timesteps 500000 \
-    --tag lrlinear --set learning_rate=linear:3e-4
-
-# evaluate on the nine scenarios, with the random and no-key baselines
-uv run python -m experiments.eval_custom --models "models/custom/randomised-hidden_cramp/*.zip" \
-    --baselines random idle --episodes 5 --out results/custom/eval_final
-
-# learning curves of a run, and the results notebook
-uv run python -m experiments.plot_distance --results-dir results/custom --run randomised-hidden_cramp
-uv run jupyter lab notebooks/results.ipynb
+python -m venv qwop_env
 ```
 
-Models are named `<algo>_seed_<seed>.zip` with a `.json` next to each (its settings). The seeds used
-everywhere are 10, 1010 and 2010. A run folder is called `<train_env>-<observation>[-<tag>]`, for example
-`randomised-hidden_cramp-lrlinear`.
+On Windows:
 
-## File tree
-
-Files that are generated by the scripts are marked *(generated)*. The folders `.venv/`, `.git/` and
-`.env` are local and not part of the project.
-
-```
-.
-├── README.md                  this file
-├── notes.md                   planning notes from the start: research questions, evaluation protocol
-├── pyproject.toml, uv.lock    dependencies (use `uv sync`)
-├── .env.example               template for your own .env (browser and chromedriver paths)
-│
-├── qwop_custom/               THE CUSTOM ENVIRONMENT
-│   ├── wrapper.py             Gymnasium wrapper: random body, hidden cramp, evaluation scenarios, logging
-│   ├── qwop_mods.js           small patch of the game: sets torque, mass, gravity and the knee cramp
-│   └── __init__.py
-│
-├── scripts/                   small helpers for the custom environment
-│   ├── install_mods.py        copies qwop_mods.js into the installed game (run once)
-│   ├── check_mods.py          checks that the changes really act in the game
-│   ├── demo_cramp.py          watch a forced cramp
-│   ├── show.py                opens the game with random actions, to check the setup
-│   └── train.py               early PPO run on the custom environment; superseded by experiments/train_custom.py
-│
-├── experiments/               TRAINING AND EVALUATION
-│   ├── README.md              design decisions and all options of the custom-environment scripts
-│   ├── custom_common.py       environment setup, observation settings, algorithm hyperparameters
-│   ├── train_custom.py        trains several algorithms and seeds in one command (custom environment)
-│   ├── eval_custom.py         evaluates models on the nine scenarios, plus baselines
-│   ├── plot_distance.py       learning curves from the training logs
-│   ├── watch_custom.py        replays a saved model in the visible game
-│   ├── dqn.py, ppo.py, a2c.py original-environment training scripts (A2C is not part of the results)
-│   ├── baseline.py            random-agent baseline on the original environment
-│   ├── utils.py               helpers of the original-environment scripts (environment, runs, plots)
-│   └── watch.py               replays the original-environment DQN
-│
-├── agents/                    ORIGINAL-ENVIRONMENT AGENTS
-│   ├── dqn_agent.py, ppo_agent.py, a2c_agent.py, random_agent.py
-│   └── diagnosis/             DQN and PPO subclasses that log losses, gradient norms and other diagnostics
-│
-├── config/                    qwop-gym's own YAML files for its command-line tool (made by `qwop-gym
-│                              bootstrap`); our scripts do not read them
-│
-├── models/                    TRAINED MODELS (.zip, with a .json of settings for the custom ones)
-│   ├── dqn/, ppo/             original environment, 1M steps, seeds 10, 1010, 2010
-│   ├── custom/<run>/          custom environment, 500k steps
-│   └── custom_long/<run>/     custom environment, 1M steps (PPO and QR-DQN with 50 quantiles)
-│
-├── results/                   TRAINING LOGS AND EVALUATIONS
-│   ├── dqn/, ppo/             original environment: logs, diagnostics, plots (per run and per seed)
-│   ├── custom/                custom environment, 500k-step runs
-│   │   ├── <run>/<algo>/seed_<n>/   train.monitor.csv (training episodes), episodes.csv (wrapper log),
-│   │   │                            checkpoints/ (a model every 50k steps)
-│   │   ├── <run>/<algo>/plots/      training plots (generated)
-│   │   ├── plots/                   learning-curve pictures from plot_distance.py (generated)
-│   │   └── eval_*/                  evaluations: episodes.csv (one row per episode), summary.csv,
-│   │                                plots/ (generated); see the table below
-│   └── custom_long/           custom environment, 1M-step runs (same layout as custom/)
-│
-├── notebooks/
-│   └── results.ipynb          results, figures and discussion of the whole project
-├── report/
-│   ├── figures/               figures saved by the notebook, for the presentation (generated)
-│   └── media/                 screenshots and clips of the gaits (put yours here; the notebook shows them)
-│
-└── tests/                     pytest; run on a mock game, no browser needed
-    ├── conftest.py            mock game fixture
-    ├── test_wrapper.py        the wrapper: parameters, cramp timing, logging
-    └── test_experiments.py    train, evaluate, plot and watch scripts
+```powershell
+.\qwop_env\Scripts\activate
 ```
 
-## Which folder is which experiment
+On Linux/macOS:
 
-| Experiment | Training logs (`results/…`) | Models (`models/…`) | Evaluation (`results/custom/…`) |
-|---|---|---|---|
-| Four algorithms, 500k (PPO, PPO + frame stack, Recurrent PPO, QR-DQN) | `custom/randomised-hidden_cramp/` | `custom/randomised-hidden_cramp/` | `eval_final` |
-| PPO, linearly decaying learning rate | `custom/randomised-hidden_cramp-lrlinear/` | `custom/randomised-hidden_cramp-lrlinear/` | `eval_lrlinear` |
-| QR-DQN, 50 quantiles, 500k | `custom/randomised-hidden_cramp-q50/` | `custom/randomised-hidden_cramp-q50/` | `eval_q50` |
-| PPO, 1M | `custom_long/randomised-hidden_cramp/` | `custom_long/randomised-hidden_cramp/` | `eval_1m` |
-| QR-DQN, 50 quantiles, 1M | `custom_long/randomised-hidden_cramp-q50/` | `custom_long/randomised-hidden_cramp-q50/` | `eval_q50_1m` |
-| Control: PPO trained without cramps | `custom/no_cramp-hidden_cramp/` | `custom/no_cramp-hidden_cramp/` | `eval_nocramp` |
-| Control: PPO that sees the cramp | `custom/randomised-visible_cramp/` | `custom/randomised-visible_cramp/` | `eval_visible` |
-| Original environment, DQN and PPO, 1M | `dqn/`, `ppo/` | `dqn/`, `ppo/` | evaluated on our scenarios inside `eval_final` |
-| Sampled (stochastic) evaluation of two weak seeds | n/a | n/a | `eval_stoch_rppo`, `eval_stoch_stack` |
+```bash
+source qwop_env/bin/activate
+```
 
-## Metrics
+Install the dependencies:
 
-- **Finish rate**: fraction of evaluation episodes in which the runner reaches 100 m within the
-  1000-step limit. This is the main metric.
-- **Max distance**: how far the runner got (it can exceed 100 m slightly).
-- Everything is reported per training seed. With 3 seeds the confidence intervals are very wide, so the
-  notebook shows the per-seed values.
+```bash
+pip install qwop-gym==1.0.1
+pip install stable-baselines3
+pip install gymnasium
+pip install numpy pandas matplotlib
+```
 
-## Notes
+Additional dependencies may be required depending on the selected environment configuration and algorithm.
 
-- **Git LFS.** `.gitattributes` stores `*.csv` with Git LFS; install `git-lfs` before cloning.
-- **Cosmetic issue.** The cramped leg is not tinted in the game window. Read the `Knees L/R` values
-  in the side panel instead (3000 is normal, 1500 is a 50% cramp).
-- **Credits.** qwop-gym by smanolloff. QWOP by Bennett Foddy; the game file is downloaded
-  separately in the setup step and is not part of this repository.
+## Running Experiments
+
+Run experiments from the repository root directory to ensure that Python imports and project paths are resolved correctly.
+
+Individual experiment configurations and training parameters can be adjusted in their respective experiment scripts.
