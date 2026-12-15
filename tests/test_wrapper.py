@@ -1,38 +1,21 @@
 """Tests for QWOPCustomWrapper. They use qwop-gym's mock client, so no
 browser or chromedriver is needed."""
 import csv
-import json
 
-import gymnasium as gym
 import pytest
-import qwop_gym  # noqa: F401  (registers QWOP-v1)
 
 from qwop_custom import QWOPCustomWrapper
 
 pytestmark = pytest.mark.filterwarnings("ignore::RuntimeWarning")
 
-MOD, RELOAD, ACK = 9, 8, 1
-
 
 @pytest.fixture
-def make():
+def make(mock_base):
     """Returns (build_env, sent) where sent records every mod message."""
-    sent = []
+    factory, sent = mock_base
 
     def build(**kwargs):
-        base = gym.make("QWOP-v1", browser_mock=True).unwrapped
-        real_send = base.client.send
-
-        def send(data):
-            if data[0] == MOD:
-                sent.append(json.loads(data[1:]))
-                return bytes([MOD]) + b"{}"
-            if data[0] == RELOAD:
-                return bytes([ACK])
-            return real_send(data)
-
-        base.client.send = send
-        return QWOPCustomWrapper(gym.wrappers.TimeLimit(base, 20), **kwargs)
+        return QWOPCustomWrapper(factory(), **kwargs)
 
     return build, sent
 
@@ -120,3 +103,14 @@ def test_episode_is_logged(make, tmp_path):
     assert [r["episode"] for r in rows] == ["1", "2"]
     assert rows[0]["cramp_happened"] == "True"
     assert {"torque", "mass", "gravity", "distance", "fell"} <= set(rows[0])
+
+
+def test_gravity_shift_is_not_observed(make):
+    build, sent = make
+    env = build(eval_mode=True, p_cramp=0, gravity_shift_step=2, gravity_shift=1.4)
+    first, _ = env.reset(seed=0)
+    for _ in range(4):
+        obs, _, _, _, info = env.step(0)
+    assert {"gravity": pytest.approx(1.4)} in sent  # the game did change
+    assert info["gravity"] == pytest.approx(1.4)  # and it is logged
+    assert obs[62] == first[62]  # but the agent's gravity value is unchanged

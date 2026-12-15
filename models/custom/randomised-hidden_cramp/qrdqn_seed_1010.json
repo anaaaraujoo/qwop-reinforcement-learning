@@ -1,0 +1,38 @@
+{
+  "algo": "qrdqn",
+  "observation": "hidden_cramp",
+  "train_env": "randomised",
+  "n_stack": 1,
+  "seed": 1010,
+  "max_episode_steps": 1000,
+  "timesteps_requested": 500000,
+  "hyperparameters": {
+    "learning_rate": 0.0001,
+    "buffer_size": 100000,
+    "learning_starts": 10000,
+    "batch_size": 64,
+    "gamma": 0.99,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "exploration_fraction": 0.3,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "target_update_interval": 2000,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256
+      ],
+      "optimizer_class": "<class 'torch.optim.adam.Adam'>",
+      "optimizer_kwargs": {
+        "eps": 0.00015625
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.15",
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2"
+  },
+  "timesteps_done": 500000
+}

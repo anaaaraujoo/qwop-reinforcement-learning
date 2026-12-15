@@ -225,3 +225,7 @@ cache
 .run
 logs
 .cache
+
+# part 2: bulky training outputs
+results/custom/**/checkpoints/
+results/custom/**/tb/

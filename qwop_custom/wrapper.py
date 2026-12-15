@@ -87,6 +87,8 @@ class QWOPCustomWrapper(gym.Wrapper):
         self.t = 0
         self.total_reward = 0.0
 
+        # what the agent is shown; later changes (gravity shift) stay hidden
+        self.observed = dict(self.params)
         self.send_mod(**self.params)  # torque and mass are read during reset
         obs, info = self.env.reset(options=options)
         # the game's reset restores gravity, so apply it again afterwards
@@ -124,7 +126,7 @@ class QWOPCustomWrapper(gym.Wrapper):
     def _augment(self, obs):
         extra = []
         if self.observe_params:
-            extra += [(self.params[k] - 1) / SPREAD[k] for k in NOMINAL]
+            extra += [(self.observed[k] - 1) / SPREAD[k] for k in NOMINAL]
         if self.observe_cramp:
             extra += [self.cramp_active, self.cramp_side if self.cramp_active else 0]
         if not extra:
