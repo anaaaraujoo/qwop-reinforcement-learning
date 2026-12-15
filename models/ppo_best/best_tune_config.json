@@ -1,0 +1,42 @@
+{
+  "exp_name": "final_sens_ent_0001",
+  "seed": 1010,
+  "total_timesteps": 500000,
+  "max_steps": 1000,
+  "learning_rate": 0.00025,
+  "ent_coef": 0.001,
+  "clip_range": 0.1,
+  "n_epochs": 4,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "results_root": "results/ppo_tune",
+  "models_root": "models/ppo_tune",
+  "best_seed": 1010,
+  "alternative_seed": 2010,
+  "hyperparameters": {
+    "learning_rate": 0.00025,
+    "ent_coef": 0.001,
+    "clip_range": 0.1,
+    "n_epochs": 4,
+    "gamma": 0.99,
+    "gae_lambda": 0.95
+  },
+  "final_500k_summary": {
+    "last100_mean_avg": 22.65,
+    "last100_mean_std_seeds": 23.31,
+    "rew_all_mean_avg": 4.09,
+    "rew_max_best": 99.0,
+    "len_last100_avg": 630.09,
+    "last100_dist_avg": 61.73,
+    "dist_max_best": 105.1
+  },
+  "best_seed_1010_metrics": {
+    "last100_mean": 47.78,
+    "last100_std": 25.57,
+    "rew_all_mean": 18.67,
+    "rew_max": 99.0,
+    "len_last100_mean": 881.57,
+    "last100_dist_mean": 98.04,
+    "dist_max": 105.1
+  }
+}

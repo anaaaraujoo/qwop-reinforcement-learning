@@ -1,4 +1,5 @@
 phase,exp,n_seeds,avg_episodes,avg_steps,rew_all_mean_avg,last100_mean_avg,last100_mean_std_seeds,last100_std_within_avg,rew_max_avg,rew_max_best,len_last100_avg,dist_max_best,last100_dist_avg
+final_500k,final_sens_ent_0001,3,1331.67,499953.33,4.09,22.65,23.31,21.06,58.22,99.0,630.09,105.1,61.73
 sensitivity_200k,sens_ent_0001,3,775.67,199541.33,-4.9,10.87,19.6,14.5,50.22,94.78,545.16,101.04,46.49
 triage_200k,baseline,3,1358.67,199744.67,-8.32,0.45,9.0,12.22,28.96,31.17,373.95,86.26,26.46
 sensitivity_200k,sens_clip_02,3,800.33,199790.0,-9.7,-0.41,8.12,12.08,25.87,31.76,511.01,86.86,31.67
