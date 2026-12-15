@@ -1,0 +1,32 @@
+{
+  "algo": "recurrent_ppo",
+  "observation": "hidden_cramp",
+  "train_env": "randomised",
+  "n_stack": 1,
+  "seed": 1010,
+  "max_episode_steps": 1000,
+  "timesteps_requested": 500000,
+  "hyperparameters": {
+    "n_steps": 512,
+    "batch_size": 128,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "policy_kwargs": {
+      "lstm_hidden_size": 128,
+      "net_arch": [
+        128,
+        128
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.12.15",
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2"
+  },
+  "timesteps_done": 500224
+}

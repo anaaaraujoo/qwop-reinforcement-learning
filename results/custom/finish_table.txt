@@ -1,0 +1,132 @@
+seed                                                                                10  1010  2010  mean
+src              group                                         scenario                                 
+eval_1m          randomised-hidden_cramp/ppo                   cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.4   0.0  0.13
+                                                               randomised          0.0   0.0   0.0  0.00
+                                                               train_distribution  0.0   0.2   0.0  0.07
+eval_final       baseline/idle                                 cramp_both          0.0   NaN   NaN  0.00
+                                                               cramp_left          0.0   NaN   NaN  0.00
+                                                               cramp_right         0.0   NaN   NaN  0.00
+                                                               cramp_severe        0.0   NaN   NaN  0.00
+                                                               gravity_shift       0.0   NaN   NaN  0.00
+                                                               hard_corner         0.0   NaN   NaN  0.00
+                                                               nominal             0.0   NaN   NaN  0.00
+                                                               randomised          0.0   NaN   NaN  0.00
+                                                               train_distribution  0.0   NaN   NaN  0.00
+                 baseline/random                               cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.0  0.00
+                                                               randomised          0.0   0.0   0.0  0.00
+                                                               train_distribution  0.0   0.0   0.0  0.00
+                 original-hidden_all/dqn                       cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.2   0.6  0.27
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             1.0   0.2   0.4  0.53
+                                                               randomised          0.2   0.2   0.6  0.33
+                                                               train_distribution  0.2   0.2   0.0  0.13
+                 original-hidden_all/ppo                       cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.0  0.00
+                                                               randomised          0.0   0.0   0.0  0.00
+                                                               train_distribution  0.0   0.0   0.0  0.00
+                 randomised-hidden_cramp/ppo                   cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.6   0.6   0.0  0.40
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.6   0.0  0.20
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             1.0   0.2   0.0  0.40
+                                                               randomised          0.4   0.2   0.0  0.20
+                                                               train_distribution  0.4   0.2   0.0  0.20
+                 randomised-hidden_cramp/ppo_stack             cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.0  0.00
+                                                               randomised          0.0   0.0   0.0  0.00
+                                                               train_distribution  0.0   0.0   0.0  0.00
+                 randomised-hidden_cramp/qrdqn                 cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.6  0.20
+                                                               randomised          0.0   0.2   0.6  0.27
+                                                               train_distribution  0.0   0.2   0.4  0.20
+                 randomised-hidden_cramp/recurrent_ppo         cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.6   0.0   0.0  0.20
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       1.0   0.0   0.0  0.33
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.4   1.0   0.0  0.47
+                                                               randomised          0.4   0.6   0.0  0.33
+                                                               train_distribution  0.2   0.2   0.0  0.13
+eval_lrlinear    randomised-hidden_cramp-lrlinear/ppo          cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.4  0.13
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.4   0.0   0.2  0.20
+                                                               randomised          0.2   0.4   0.4  0.33
+                                                               train_distribution  0.2   0.2   0.4  0.27
+eval_nocramp     no_cramp-hidden_cramp/ppo                     cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.4   0.0  0.13
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.4   0.0  0.13
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.0  0.00
+                                                               randomised          0.0   0.2   0.0  0.07
+                                                               train_distribution  0.0   0.0   0.0  0.00
+eval_q50         randomised-hidden_cramp-q50/qrdqn             cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.4  0.13
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.4  0.13
+                                                               randomised          0.4   0.2   0.0  0.20
+                                                               train_distribution  0.2   0.0   0.0  0.07
+eval_q50_1m      randomised-hidden_cramp-q50/qrdqn             cramp_both          0.6   1.0   0.0  0.53
+                                                               cramp_left          0.0   0.4   0.8  0.40
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.6   0.0  0.20
+                                                               nominal             1.0   1.0   1.0  1.00
+                                                               randomised          0.2   1.0   0.4  0.53
+                                                               train_distribution  0.8   0.6   0.2  0.53
+eval_stoch_rppo  randomised-hidden_cramp/recurrent_ppo~sampled cramp_both          0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.2   0.0  0.07
+eval_stoch_stack randomised-hidden_cramp/ppo_stack~sampled     cramp_both          0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.0  0.00
+eval_visible     randomised-visible_cramp/ppo                  cramp_both          0.0   0.0   0.0  0.00
+                                                               cramp_left          0.0   0.0   0.0  0.00
+                                                               cramp_right         0.0   0.0   0.0  0.00
+                                                               cramp_severe        0.0   0.0   0.0  0.00
+                                                               gravity_shift       0.0   0.0   0.0  0.00
+                                                               hard_corner         0.0   0.0   0.0  0.00
+                                                               nominal             0.0   0.0   0.0  0.00
+                                                               randomised          0.0   0.2   0.0  0.07
+                                                               train_distribution  0.0   0.2   0.0  0.07

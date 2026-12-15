@@ -1,0 +1,52 @@
+                                                                           success  max_distance
+src              group                                         scenario                         
+eval_1m          randomised-hidden_cramp/ppo                   cramp_both     0.00         79.79
+                                                               nominal        0.13         88.50
+eval_final       baseline/idle                                 cramp_both     0.00          0.41
+                                                               nominal        0.00          0.41
+                 baseline/random                               cramp_both     0.00          0.77
+                                                               nominal        0.00          0.77
+                 original-hidden_all/dqn                       cramp_both     0.00         33.73
+                                                               nominal        0.53         87.21
+                 original-hidden_all/ppo                       cramp_both     0.00         23.08
+                                                               nominal        0.00         37.29
+                 randomised-hidden_cramp/ppo                   cramp_both     0.00         78.82
+                                                               nominal        0.40         87.02
+                 randomised-hidden_cramp/ppo_stack             cramp_both     0.00         31.47
+                                                               nominal        0.00         64.91
+                 randomised-hidden_cramp/qrdqn                 cramp_both     0.00         78.92
+                                                               nominal        0.20         95.10
+                 randomised-hidden_cramp/recurrent_ppo         cramp_both     0.00         54.22
+                                                               nominal        0.47         66.65
+eval_lrlinear    randomised-hidden_cramp-lrlinear/ppo          cramp_both     0.00         84.12
+                                                               nominal        0.20         99.69
+eval_nocramp     no_cramp-hidden_cramp/ppo                     cramp_both     0.00         73.82
+                                                               nominal        0.00         89.45
+eval_q50         randomised-hidden_cramp-q50/qrdqn             cramp_both     0.00         81.93
+                                                               nominal        0.13         95.60
+eval_q50_1m      randomised-hidden_cramp-q50/qrdqn             cramp_both     0.53         97.33
+                                                               nominal        0.67        102.09
+eval_quick       baseline/idle                                 cramp_both     0.00          0.41
+                                                               nominal        0.00          0.41
+                 baseline/random                               cramp_both     0.00          0.77
+                                                               nominal        0.00          0.77
+                 original-hidden_all/dqn                       cramp_both     0.00         33.73
+                                                               nominal        0.53         87.21
+                 original-hidden_all/ppo                       cramp_both     0.00         23.08
+                                                               nominal        0.00         37.29
+                 randomised-hidden_cramp/ppo                   cramp_both     0.00         78.82
+                                                               nominal        0.40         87.02
+                 randomised-hidden_cramp/ppo_stack             cramp_both     0.00         31.47
+                                                               nominal        0.00         64.91
+                 randomised-hidden_cramp/qrdqn                 cramp_both     0.00         78.92
+                                                               nominal        0.20         95.10
+                 randomised-hidden_cramp/recurrent_ppo         cramp_both     0.00         54.22
+                                                               nominal        0.47         66.65
+eval_stoch_rppo  randomised-hidden_cramp/recurrent_ppo~sampled cramp_both     0.00         53.11
+                                                               nominal        0.07         66.26
+eval_stoch_stack randomised-hidden_cramp/ppo_stack~sampled     cramp_both     0.00         29.99
+                                                               nominal        0.00         37.66
+eval_variants    no_cramp-hidden_cramp/ppo                     nominal        0.00         89.45
+                 randomised-hidden_cramp-lrlinear/ppo          nominal        0.20         99.69
+eval_visible     randomised-visible_cramp/ppo                  cramp_both     0.00         48.98
+                                                               nominal        0.00         94.91
