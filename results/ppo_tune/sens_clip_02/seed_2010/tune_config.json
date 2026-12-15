@@ -1,0 +1,14 @@
+{
+  "exp_name": "sens_clip_02",
+  "seed": 2010,
+  "total_timesteps": 200000,
+  "max_steps": 1000,
+  "learning_rate": 0.00025,
+  "ent_coef": 0.01,
+  "clip_range": 0.2,
+  "n_epochs": 4,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "results_root": "results/ppo_tune",
+  "models_root": "models/ppo_tune"
+}

@@ -1,0 +1,13 @@
+{
+    "agent": "A2C",
+    "number_of_independent_runs": 3,
+    "episodes_per_run": 10,
+    "total_number_of_episodes": 30,
+    "base_seed": 10,
+    "mean_reward": -10.288882868730406,
+    "std_reward": 0.3037873308043586,
+    "mean_max_distance_proxy_m": 0.5069129765033722,
+    "std_max_distance_proxy_m": 0.15348502804780204,
+    "mean_episode_length": 15.666666666666666,
+    "std_episode_length": 3.144051124149282
+}

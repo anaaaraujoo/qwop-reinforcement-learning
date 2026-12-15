@@ -1,16 +1,16 @@
 import time
 import gymnasium as gym
 import qwop_gym
-from stable_baselines3 import DQN
-from experiments.dqn import BROWSER_PATH, DRIVER_PATH, MODELS_DIR, MAX_STEPS
+from stable_baselines3 import PPO
+from experiments.ppo import BROWSER_PATH, DRIVER_PATH, MODELS_DIR, MAX_STEPS
 from pathlib import Path
 
 BROWSER_PATH = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 DRIVER_PATH = Path(r"C:\Users\franc\.cache\selenium\chromedriver\win64\158.0.8127.91\chromedriver.exe")
-MODELS_DIR = Path("models/dqn")
+MODELS_DIR = Path("models/ppo")
 
 def main():
-    model = DQN.load(MODELS_DIR / "dqn_seed_10")
+    model = PPO.load(MODELS_DIR / "ppo_seed_10")
 
     env = gym.make(
         "QWOP-v1",
